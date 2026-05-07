@@ -1,0 +1,85 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+    /* Premium Light Mode */
+    --background: oklch(0.99 0.005 260);
+    --foreground: oklch(0.12 0.03 260);
+    
+    --card: #ffffff99;
+    --card-foreground: oklch(0.12 0.03 260);
+    
+    --border: oklch(0.92 0.02 260);
+    --input: oklch(0.92 0.02 260);
+    --ring: oklch(0.55 0.25 260);
+    
+    --radius: 1rem;
+}
+
+.dark {
+    /* Premium Deep Dark Mode */
+    --background: oklch(0.08 0.02 260);
+    --foreground: oklch(0.98 0.01 260);
+    
+    --card: #ffffff0d;
+    --card-foreground: oklch(0.98 0.01 260);
+    
+    --border: #ffffff1a;
+    --input: #ffffff1a;
+    --ring: oklch(0.55 0.25 260);
+}
+
+@theme {
+    --font-heading: 'Space Grotesk', sans-serif;
+    --font-sans: 'DM Sans', sans-serif;
+    
+    --radius-sm: 0.5rem;
+    --radius-md: 0.75rem;
+    --radius-lg: 1rem;
+    --radius-xl: 1.5rem;
+    --radius-2xl: 2rem;
+    
+    --color-primary: oklch(0.55 0.25 260); /* Vibrant Indigo */
+    --color-primary-foreground: oklch(0.98 0.01 260);
+    
+    --color-accent: oklch(0.70 0.20 30); /* Warm Orange/Gold */
+    --color-accent-foreground: oklch(0.15 0.05 30);
+
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+}
+
+@layer components {
+    .glass-card {
+        @apply bg-card backdrop-blur-2xl border border-border shadow-xl;
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.08);
+    }
+    
+    .aurora-bg {
+        background: 
+            radial-gradient(circle at 0% 0%, oklch(0.55 0.25 260 / 0.15) 0%, transparent 50%),
+            radial-gradient(circle at 100% 0%, oklch(0.70 0.20 30 / 0.1) 0%, transparent 50%),
+            radial-gradient(circle at 100% 100%, oklch(0.55 0.25 260 / 0.1) 0%, transparent 50%),
+            radial-gradient(circle at 0% 100%, oklch(0.70 0.20 30 / 0.05) 0%, transparent 50%);
+    }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-primary/20;
+    font-feature-settings: "ss01", "ss02", "cv01", "cv02";
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading tracking-tight;
+  }
+}
